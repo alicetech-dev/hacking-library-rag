@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Alice Vectorial Library - Acceso</title>
+    <meta name="description" content="Accede a tu biblioteca vectorial personal. Chatea con tus documentos usando IA.">
+    <link rel="icon" href="/static/images/logo.png" type="image/png">
+    <meta property="og:title" content="Alice Vectorial Library - Acceso">
+    <meta property="og:description" content="Tu biblioteca de documentos inteligente con IA.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="/static/auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Header con branding -->
+        <header class="auth-header">
+            <div class="brand">
+                <img src="/static/images/logo.png" alt="Alice Vectorial Library" style="width: 250px; height: 250px; display: block; margin: auto;">
+                <h1 style="text-align: center;">Alice Vectorial Library</h1>
+            </div>
+            <p class="tagline">Tu biblioteca de documentos inteligente</p>
+            <button id="theme-toggle" class="theme-toggle" title="Cambiar tema">🌞/🌙</button>
+        </header>
+
+        <!-- Contenedor principal -->
+        <main class="auth-main">
+            <!-- Formulario de Login -->
+            <section class="auth-card" id="login-section">
+                <div class="card-header">
+                    <h2>Iniciar Sesión</h2>
+                    <p>Accede a tu biblioteca personal de documentos</p>
+                </div>
+                
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-email">Correo electrónico</label>
+                        <input 
+                            type="email" 
+                            id="login-email" 
+                            name="email" 
+                            required 
+                            autocomplete="email"
+                            placeholder="tu@email.com"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="login-password" 
+                            name="password" 
+                            required 
+                            autocomplete="current-password"
+                            placeholder="••••••••"
+                        >
+                        <div style="text-align: right; margin-top: 0.5rem;">
+                            <button type="button" class="link-btn" id="show-forgot-password" style="font-size: 0.9em;">¿Olvidaste tu contraseña?</button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" id="login-btn">
+                        <span class="btn-text">Iniciar Sesión</span>
+                        <span class="btn-spinner"></span>
+                    </button>
+                </form>
+                
+                <div class="card-footer">
+                    <p>¿No tienes cuenta? 
+                        <button type="button" class="link-btn" id="show-register">Crear cuenta</button>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Formulario de Registro -->
+            <section class="auth-card hidden" id="register-section">
+                <div class="card-header">
+                    <h2>Crear Cuenta</h2>
+                    <p>Únete para crear tu biblioteca vectorial personal</p>
+                </div>
+                
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-email">Correo electrónico</label>
+                        <input 
+                            type="email" 
+                            id="register-email" 
+                            name="email" 
+                            required 
+                            autocomplete="email"
+                            placeholder="tu@email.com"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="register-password" 
+                            name="password" 
+                            required 
+                            autocomplete="new-password"
+                            placeholder="••••••••"
+                            minlength="6"
+                        >
+                        <small class="help-text">Mínimo 6 caracteres</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm">Confirmar contraseña</label>
+                        <input 
+                            type="password" 
+                            id="register-confirm" 
+                            name="confirmPassword" 
+                            required 
+                            autocomplete="new-password"
+                            placeholder="••••••••"
+                        >
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" id="register-btn">
+                        <span class="btn-text">Crear Cuenta</span>
+                        <span class="btn-spinner"></span>
+                    </button>
+                </form>
+                
+                <div class="card-footer">
+                    <p>¿Ya tienes cuenta? 
+                        <button type="button" class="link-btn" id="show-login">Iniciar sesión</button>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Formulario de Recuperación de Contraseña -->
+            <section class="auth-card hidden" id="forgot-password-section">
+                <div class="card-header">
+                    <h2>Recuperar Contraseña</h2>
+                    <p>Ingresa tu correo para recibir un enlace de recuperación</p>
+                </div>
+                
+                <form id="forgot-password-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="forgot-email">Correo electrónico</label>
+                        <input 
+                            type="email" 
+                            id="forgot-email" 
+                            name="email" 
+                            required 
+                            autocomplete="email"
+                            placeholder="tu@email.com"
+                        >
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" id="forgot-password-btn">
+                        <span class="btn-text">Enviar Enlace</span>
+                        <span class="btn-spinner"></span>
+                    </button>
+                </form>
+                
+                <div class="card-footer">
+                    <p>
+                        <button type="button" class="link-btn" id="back-to-login-from-forgot">Volver al inicio de sesión</button>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Formulario de Restablecimiento de Contraseña -->
+            <section class="auth-card hidden" id="reset-password-section">
+                <div class="card-header">
+                    <h2>Nueva Contraseña</h2>
+                    <p>Ingresa tu nueva contraseña</p>
+                </div>
+                
+                <form id="reset-password-form" class="auth-form">
+                    <input type="hidden" id="reset-token" name="token">
+                    <div class="form-group">
+                        <label for="reset-password-new">Nueva Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="reset-password-new" 
+                            name="new_password" 
+                            required 
+                            placeholder="••••••••"
+                            minlength="8"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reset-password-confirm">Confirmar Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="reset-password-confirm" 
+                            name="confirm_password" 
+                            required 
+                            placeholder="••••••••"
+                            minlength="8"
+                        >
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" id="reset-password-btn">
+                        <span class="btn-text">Cambiar Contraseña</span>
+                        <span class="btn-spinner"></span>
+                    </button>
+                </form>
+            </section>
+        </main>
+
+        <!-- Features showcase -->
+        <section class="features">
+            <div class="feature">
+                <div class="feature-icon">📚</div>
+                <h3>Sube tus documentos</h3>
+                <p>PDF, MD, TXT - procesados con IA</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🤖</div>
+                <h3>Chatea con IA</h3>
+                <p>Pregunta sobre el contenido de tus documentos</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔍</div>
+                <h3>Búsqueda vectorial</h3>
+                <p>Encuentra información relevante al instante</p>
+            </div>
+        </section>
+
+        <footer class="site-footer" role="contentinfo">
+            <span class="brand-name" aria-label="Marca">Alice Dev 2025</span>
+            <div class="footer-links">
+                <a class="icon-btn github" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C6.477 2 2 6.58 2 12.123c0 4.48 2.865 8.273 6.839 9.615.5.095.683-.22.683-.49 0-.242-.009-.884-.014-1.736-2.782.61-3.37-1.36-3.37-1.36-.455-1.176-1.11-1.49-1.11-1.49-.908-.63.07-.617.07-.617 1.004.072 1.532 1.05 1.532 1.05.893 1.56 2.343 1.11 2.914.85.091-.658.35-1.11.636-1.366-2.22-.256-4.555-1.127-4.555-5.015 0-1.108.387-2.014 1.022-2.724-.103-.257-.443-1.29.097-2.687 0 0 .835-.27 2.737 1.04A9.33 9.33 0 0 1 12 7.84c.846.004 1.698.116 2.494.34 1.9-1.31 2.734-1.04 2.734-1.04.542 1.397.202 2.43.1 2.687.637.71 1.02 1.616 1.02 2.724 0 3.898-2.34 4.756-4.57 5.007.359.314.678.932.678 1.88 0 1.358-.012 2.453-.012 2.786 0 .272.18.59.688.489A10.13 10.13 0 0 0 22 12.122C22 6.581 17.522 2 12 2z"/>
+                    </svg>
+                </a>
+                <a class="icon-btn email" href="https://github.com/alicetech-dev" aria-label="Correo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6c0-1.1-.9-2-2-2Zm0 2v.01L12 13 4 6.01V6h16ZM4 18V8.236l7.386 6.39a1 1 0 0 0 1.228 0L20 8.236V18H4Z"/>
+                    </svg>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast notifications -->
+    <div id="toasts" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- JavaScript -->
+    <script src="/static/auth.js"></script>
+</body>
+</html>

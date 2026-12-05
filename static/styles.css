@@ -1,0 +1,1449 @@
+/* Alice Vectorial Library - Estilos principales */
+/* Variables de tema */
+:root {
+    --bg: #eef0f5; /* Light Base */
+    --text: #1a1a1a; /* Carbón Oscuro */
+    --muted: #5a5a6a; /* Gris Medio */
+    --card: #ffffff; /* Blanco Puro */
+    --border: #d0d5e0; /* Borde Sutil */
+    --primary: #ff00ff; /* Neon Pink */
+    --primary-contrast: #0b0f14; /* Contraste oscuro para botones primarios */
+    --accent: #39ff14; /* Neon Green */
+    --danger: #ff4d4d; /* Rojo de Error Vibrante */
+    --secondary: #7a00ff; /* Purple */
+    --bg-image: url('/static/images/light_background.jpg');
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.10);
+    --radius: 12px;
+}
+
+html[data-theme="dark"] {
+    --bg: #0a0014; /* Deep Purple-Blue Night */
+    --text: #e0e0e0; /* Gris Claro */
+    --muted: #9a8fb8; /* Gris-Lila Medio */
+    --card: #110822; /* Tarjeta púrpura oscura */
+    --border: #3a225b; /* Borde Neón Sutil */
+    --primary: #ff00ff; /* Neon Pink */
+    --primary-contrast: #0b0f14; /* Mantener contraste oscuro adecuado */
+    --accent: #39ff14; /* Neon Green */
+    --danger: #ff4d4d; /* Rojo de Error Vibrante */
+    --secondary: #7a00ff; /* Purple */
+    --bg-image: url('/static/images/dark_background.jpg');
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* Reset y base */
+* { 
+    box-sizing: border-box; 
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    color: var(--text);
+    background-image:
+        radial-gradient(1000px 400px at 10% -10%, color-mix(in oklab, var(--secondary) 20%, transparent) 0%, transparent 70%),
+        radial-gradient(800px 400px at 110% 10%, color-mix(in oklab, var(--primary) 30%, transparent) 0%, transparent 70%),
+        linear-gradient(180deg, color-mix(in oklab, var(--bg) 80%, #0000) 0%, color-mix(in oklab, var(--bg) 60%, var(--card)) 100%),
+        var(--bg-image);
+    background-size: auto, auto, cover, cover;
+    background-position: center, center, center, center;
+    background-attachment: fixed, fixed, fixed, fixed;
+    font-size: 16px; /* Explicitly set base font size */
+    line-height: 1.6; /* Improved readability */
+}
+
+a { 
+    color: var(--primary); 
+    text-decoration: none; 
+}
+
+a:hover { 
+    text-decoration: underline; 
+}
+
+.card-header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.docs-toolbar{display:flex;align-items:center;gap:8px}
+.docs-toolbar input[type="search"],.docs-toolbar select{padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text)}
+.docs-toolbar .icon-btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:6px 10px;border-radius:8px;cursor:pointer}
+.docs-toolbar .icon-btn:hover{background:color-mix(in oklab,var(--card) 85%,transparent)}
+/* Header */
+header {
+    position: sticky; 
+    top: 0; 
+    z-index: 10; 
+    backdrop-filter: blur(8px);
+    background: color-mix(in oklab, var(--card) 85%, transparent);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 16px; 
+    display: flex; 
+    align-items: center; 
+    gap: 16px; 
+}
+
+.brand { 
+    display: flex; 
+    align-items: center; 
+    gap: 1.2rem; /* Increased gap */
+    font-weight: 700; 
+    font-size: 1.5rem; /* Increased font size */
+}
+
+.brand .dot { 
+    width: 10px; 
+    height: 10px; 
+    border-radius: 999px; 
+    background: var(--accent); 
+    box-shadow: 0 0 15px var(--accent); 
+}
+
+.spacer { 
+    flex: 1; 
+}
+
+.theme-toggle { 
+    border: 1px solid var(--border); 
+    background: var(--card); 
+    color: var(--text); 
+    padding: 8px 12px; 
+    border-radius: 999px; 
+    cursor: pointer; 
+    box-shadow: var(--shadow);
+    display: flex; /* Allow centering of content */
+    align-items: center;
+    justify-content: center;
+    width: 40px; /* Fixed width for better appearance */
+    height: 40px; /* Fixed height */
+    font-size: 1.2rem; /* Larger icon/text */
+    transition: all 0.2s ease; /* Smooth transitions */
+}
+
+.theme-toggle:hover { 
+    filter: brightness(1.05);
+    border-color: var(--primary); /* Highlight border on hover */
+    color: var(--primary); /* Change icon color on hover */
+}
+
+/* Layout principal */
+.wrap { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 16px; 
+}
+
+.card { 
+    background: var(--card); 
+    border: 1px solid var(--border); 
+    border-radius: var(--radius); 
+    box-shadow: var(--shadow); 
+}
+
+.card + .card { 
+    margin-top: 16px; 
+}
+
+.card h2 { 
+    margin: 0; 
+    padding: 14px 16px; 
+    border-bottom: 1px solid var(--border); 
+    font-size: 16px; 
+}
+
+.card-body { 
+    padding: 16px; 
+}
+
+/* Controles */
+.controls-inline { 
+    display: grid; 
+    grid-template-columns: 1fr auto; 
+    gap: 10px; 
+}
+
+.controls-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr auto; 
+    gap: 10px; 
+}
+
+/* Inputs */
+input[type="text"], 
+input[type="email"], 
+input[type="password"], 
+input[type="file"], 
+textarea {
+    width: 100%; 
+    padding: 10px 12px; 
+    border: 1px solid var(--border); 
+    border-radius: 8px; 
+    background: var(--card); 
+    color: var(--text);
+    font-size: 14px;
+}
+
+textarea { 
+    resize: vertical; 
+}
+
+/* Botones */
+button { 
+    padding: 10px 14px; 
+    border: 1px solid var(--primary); 
+    background: var(--primary); 
+    color: var(--primary-contrast); 
+    border-radius: 10px; /* Slightly more rounded */
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* Estilo secundario genérico */
+button.secondary { 
+    background: transparent; 
+    color: var(--text); 
+    border-color: var(--border); 
+}
+
+/* Hover genérico */
+button:hover { 
+    filter: brightness(1.1); /* More pronounced brightness change */
+    transform: translateY(-1px);
+}
+
+/* Estado disabled genérico */
+button:disabled { 
+    opacity: 0.6; 
+    cursor: not-allowed; 
+    transform: none;
+}
+
+/* Botón "Subir y Procesar" con glow neon */
+#upload-submit {
+    position: relative;
+    isolation: isolate; /* asegura que los pseudo-elementos no escapen */
+    box-shadow:
+        0 0 0px rgba(0,0,0,0), /* base sin glow */
+        0 0 0px rgba(0,0,0,0);
+}
+
+#upload-submit:hover:not(:disabled),
+#upload-submit:focus-visible {
+    /* capas de glow en tonos neón usando variables del tema */
+    box-shadow:
+        0 0 8px color-mix(in oklab, var(--primary) 60%, transparent),
+        0 0 16px color-mix(in oklab, var(--primary) 40%, transparent),
+        0 0 28px color-mix(in oklab, var(--accent) 30%, transparent),
+        inset 0 0 8px color-mix(in oklab, var(--primary) 35%, transparent);
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+/* efecto ripple sutil en hover (opcional, sin JS) */
+#upload-submit::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: radial-gradient(120px 60px at var(--mx,50%) var(--my,50%), color-mix(in oklab, var(--primary) 35%, transparent) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity .25s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#upload-submit:hover::after {
+    opacity: .6;
+}
+
+/* Documentos */
+.docs-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.docs-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.docs-list .doc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.docs-list .doc-item:last-child {
+    border-bottom: none;
+}
+
+.doc-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1; /* Permite que el div ocupe el espacio disponible */
+    min-width: 0; /* Clave para que text-overflow funcione en flex/grid */
+}
+
+.doc-title {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Corta el texto largo con '...' */
+}
+
+.doc-desc {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.doc-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Tres botones de igual tamaño */
+    gap: 8px;
+}
+
+.download-btn {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap; /* Evita que el texto del botón se rompa */
+}
+
+.download-btn:hover {
+    background: color-mix(in oklab, var(--primary) 10%, var(--card));
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.download-btn:active {
+    transform: translateY(0);
+}
+
+/* Estilo específico para el botón de borrar */
+.download-btn.danger {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.download-btn.danger:hover {
+    background: color-mix(in oklab, var(--danger) 10%, var(--card));
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* Chat */
+.chat { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+}
+
+.chat-box { 
+    height: 600px; /* Increased height */
+    border: 1px solid var(--border); 
+    border-radius: 10px; 
+    overflow-y: auto; 
+    padding: 14px; 
+    background: color-mix(in oklab, var(--card) 92%, transparent); 
+}
+
+.msg { 
+    margin: 0 0 12px 0; 
+    padding: 10px 12px; 
+    border-radius: 12px; 
+    max-width: 100%; 
+    box-shadow: var(--shadow); 
+}
+
+/* Barra de acciones bajo respuestas de IA */
+.msg .msg-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.chat-action {
+    padding: 6px 10px;
+    border: 1px solid var(--primary);
+    background: transparent;
+    color: var(--text);
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chat-action.copy {
+    border-color: color-mix(in oklab, var(--primary) 70%, var(--border));
+}
+
+.chat-action.download {
+    border-color: color-mix(in oklab, var(--accent) 70%, var(--border));
+}
+
+.chat-action:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+        0 0 8px color-mix(in oklab, var(--primary) 40%, transparent),
+        0 0 16px color-mix(in oklab, var(--accent) 25%, transparent);
+}
+
+/* Variantes para nuevas acciones */
+.chat-action.html {
+    border-color: color-mix(in oklab, var(--secondary) 70%, var(--border));
+}
+.chat-action.pdf {
+    border-color: color-mix(in oklab, var(--primary) 85%, var(--border));
+}
+.chat-action.html:hover {
+    box-shadow:
+        0 0 8px color-mix(in oklab, var(--secondary) 45%, transparent),
+        0 0 16px color-mix(in oklab, var(--primary) 25%, transparent);
+}
+.chat-action.pdf:hover {
+    box-shadow:
+        0 0 10px color-mix(in oklab, var(--primary) 55%, transparent),
+        0 0 20px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+html[data-theme="dark"] .chat-action {
+    color: var(--text);
+    background: color-mix(in oklab, var(--card) 85%, transparent);
+}
+
+.msg.user { 
+    background: color-mix(in oklab, var(--primary) 10%, var(--card)); 
+    border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--border)); 
+}
+
+.msg.ai { 
+    background: color-mix(in oklab, var(--accent) 8%, var(--card)); 
+    border: 1px solid color-mix(in oklab, var(--accent) 25%, var(--border)); 
+}
+
+.msg .role { 
+    display: block; 
+    font-weight: 700; 
+    margin-bottom: 6px; 
+    color: var(--muted); 
+    font-size: 12px; 
+}
+
+.chat-form { 
+    display: grid; 
+    grid-template-columns: 1fr auto; 
+    gap: 10px; 
+}
+
+/* Estilos de Markdown renderizado */
+.markdown { 
+    line-height: 1.6; 
+}
+
+.markdown h1, .markdown h2, .markdown h3 { 
+    margin: 12px 0 6px; 
+}
+
+.markdown code { 
+    background: color-mix(in oklab, var(--card) 85%, transparent); 
+    padding: 2px 6px; 
+    border-radius: 6px; 
+    border: 1px solid var(--border); 
+}
+
+.markdown pre {
+    background: color-mix(in oklab, var(--card) 90%, transparent);
+    color: var(--text);
+    padding: 12px;
+    border-radius: 10px;
+    overflow: auto;
+    border: 1px solid var(--border);
+}
+
+.markdown pre code {
+    background: transparent;
+    color: inherit;
+}
+
+html[data-theme="dark"] .markdown pre {
+    background: #0a0f1a;
+    color: #e2e8f0;
+    border-color: #111827;
+}
+
+.markdown blockquote { 
+    border-left: 4px solid var(--border); 
+    margin: 8px 0; 
+    padding: 8px 12px; 
+    color: var(--muted); 
+}
+
+.markdown ul { 
+    padding-left: 20px; 
+}
+
+.markdown table { 
+    border-collapse: collapse; 
+}
+
+.markdown th, .markdown td { 
+    border: 1px solid var(--border); 
+    padding: 6px 10px; 
+}
+
+.markdown table code {
+    white-space: pre-wrap;
+    display: block; /* Opcional: para que se comporte como bloque si es multilínea */
+    min-width: 100px; /* Evitar que se colapse demasiado */
+}
+
+/* Footer */
+footer { 
+    margin-top: 24px; 
+    padding: 18px; 
+    text-align: center; 
+    color: var(--muted); 
+}
+
+/* Footer estilizado con íconos */
+.site-footer {
+    margin-top: 28px;
+    padding: 18px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: color-mix(in oklab, var(--card) 80%, transparent);
+    border-radius: 12px;
+}
+
+.site-footer .brand-name {
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--text);
+}
+
+/* Glow rosa en oscuro */
+html[data-theme="dark"] .site-footer .brand-name {
+    color: var(--primary);
+    text-shadow:
+        0 0 6px color-mix(in oklab, var(--primary) 55%, transparent),
+        0 0 14px color-mix(in oklab, var(--primary) 45%, transparent),
+        0 0 28px color-mix(in oklab, var(--primary) 35%, transparent);
+}
+
+/* Íconos */
+.site-footer .footer-links {
+    display: inline-flex;
+    gap: 10px;
+}
+
+.site-footer .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    transition: all .2s ease;
+}
+
+.site-footer .icon-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary);
+    box-shadow:
+        0 0 8px color-mix(in oklab, var(--primary) 35%, transparent),
+        0 0 16px color-mix(in oklab, var(--accent) 25%, transparent);
+}
+
+html[data-theme="dark"] .site-footer .icon-btn {
+    background: color-mix(in oklab, var(--card) 85%, transparent);
+    color: var(--text);
+}
+
+html[data-theme="dark"] .site-footer .icon-btn:hover {
+    box-shadow:
+        0 0 8px color-mix(in oklab, var(--primary) 50%, transparent),
+        0 0 18px color-mix(in oklab, var(--primary) 35%, transparent),
+        0 0 28px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+.site-footer .icon-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Accesibilidad y estados */
+:focus-visible { 
+    outline: 2px solid color-mix(in oklab, var(--primary) 70%, #ffffff); 
+    outline-offset: 2px; 
+    border-radius: 6px; 
+}
+
+.fade { 
+    transition: opacity 180ms ease, transform 180ms ease; 
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { 
+        animation: none !important; 
+        transition: none !important; 
+        scroll-behavior: auto !important; 
+    }
+}
+
+/* Toasts */
+#toasts { 
+    position: fixed; 
+    top: 16px; 
+    right: 16px; 
+    display: grid; 
+    gap: 8px; 
+    z-index: 50; 
+}
+
+.toast { 
+    background: var(--card); 
+    color: var(--text); 
+    border: 1px solid var(--border); 
+    box-shadow: var(--shadow); 
+    padding: 10px 12px; 
+    border-radius: 8px; 
+}
+
+.toast.success { 
+    border-color: color-mix(in oklab, var(--accent) 40%, var(--border)); 
+}
+
+.toast.error { 
+    border-color: color-mix(in oklab, var(--danger) 40%, var(--border)); 
+}
+
+/* Chat detalles */
+.msg .meta { 
+    display: flex; 
+    gap: 8px; 
+    align-items: center; 
+    margin-bottom: 6px; 
+}
+
+.msg .timestamp { 
+    color: var(--muted); 
+    font-size: 11px; 
+}
+
+.typing { 
+    color: var(--muted); 
+    font-style: italic; 
+}
+
+/* Dashboard de usuario */
+.user-dashboard {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: color-mix(in oklab, var(--card) 90%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.user-info:hover {
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: white;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+.user-email {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.2;
+}
+
+.dashboard-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dashboard-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+}
+
+.dashboard-btn:hover {
+    background: color-mix(in oklab, var(--primary) 10%, var(--card));
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.dashboard-btn.logout:hover {
+    background: color-mix(in oklab, var(--danger) 10%, var(--card));
+    border-color: var(--danger);
+}
+
+/* Panel de autenticación mejorado (legacy - for fallback) */
+.auth-panel { 
+    display: flex; 
+    gap: 8px; 
+    align-items: center; 
+}
+
+.auth-panel input { 
+    width: 160px; 
+}
+
+.auth-btn { 
+    background: var(--primary);
+    color: var(--primary-contrast);
+    border: 1px solid var(--primary);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.auth-btn:hover {
+    background: color-mix(in oklab, var(--primary) 90%, #000);
+    transform: translateY(-1px);
+}
+
+.auth-btn.register {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.auth-btn.register:hover {
+    background: color-mix(in oklab, var(--primary) 10%, transparent);
+}
+
+.auth-btn.logout {
+    background: var(--danger);
+    color: white;
+    border: 1px solid var(--danger);
+}
+
+.auth-btn.logout:hover {
+    background: color-mix(in oklab, var(--danger) 90%, #000);
+}
+
+/* Modal para formularios de auth */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+    padding: 0;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal {
+    transform: translateY(0);
+}
+
+.modal-header {
+    padding: 20px 24px 0;
+    text-align: center;
+}
+
+.modal-header h2 {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.modal-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.modal-body {
+    padding: 20px 24px;
+}
+
+.modal-footer {
+    padding: 0 24px 24px;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+}
+
+.form-group .help-text {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.btn-cancel {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.btn-cancel:hover {
+    background: color-mix(in oklab, var(--border) 20%, transparent);
+    color: var(--text);
+}
+
+/* Estados de loading */
+.loading {
+    position: relative;
+    color: transparent !important;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-inner {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+    }
+    
+    .user-dashboard {
+        gap: 12px;
+    }
+    
+    .user-info {
+        padding: 6px 12px;
+    }
+    
+    .user-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+    
+    .user-name {
+        font-size: 13px;
+    }
+    
+    .user-email {
+        font-size: 11px;
+    }
+    
+    .dashboard-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+    
+    .main-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .wrap {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .user-details {
+        display: none;
+    }
+    
+    .user-info {
+        padding: 8px;
+    }
+    
+    .brand {
+        font-size: 16px;
+    }
+    
+    .theme-toggle {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+}
+
+/* === ADAPTACION PARA DISPOSTIVOS MOVILES === */
+
+/* Tablet (768px y menos) */
+
+@media (max-width: 768px) {
+    .wrap {
+        padding: 12px;
+    }
+    
+    .header-inner {
+        padding: 12px;
+    }
+    
+    .brand {
+        font-size: 16px;
+    }
+    
+    /* Controles más responsivos */
+    .controls-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .controls-inline {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    /* Chat más compacto */
+    .chat-box {
+        max-height: 300px;
+    }
+    
+    .chat-form {
+        gap: 8px;
+    }
+    
+    /* Cards más compactas */
+    .card h2 {
+        font-size: 16px;
+        padding: 12px 16px;
+    }
+    
+    .card-body {
+        padding: 12px;
+    }
+}
+
+/* Móvil (480px y menos) */
+@media (max-width: 480px) {
+    .wrap {
+        padding: 8px;
+    }
+    
+    .header-inner {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+    
+    .brand {
+        font-size: 14px;
+    }
+    
+    .brand .dot {
+        width: 8px;
+        height: 8px;
+    }
+    
+    /* User dashboard más compacto */
+    .user-dashboard {
+        gap: 8px;
+    }
+    
+    .user-info {
+        gap: 8px;
+    }
+    
+    .user-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+    
+    .user-name {
+        font-size: 13px;
+    }
+    
+    .user-email {
+        font-size: 11px;
+    }
+    
+    .dashboard-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+    
+    .theme-toggle {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+    
+    /* Cards aún más compactas */
+    .card {
+        border-radius: 8px;
+    }
+    
+    .card h2 {
+        font-size: 15px;
+        padding: 10px 12px;
+    }
+    
+    .card-body {
+        padding: 10px;
+    }
+    
+    .card + .card {
+        margin-top: 12px;
+    }
+    
+    /* Inputs móvil-friendly */
+    input[type="text"], 
+    input[type="email"], 
+    input[type="password"], 
+    input[type="file"], 
+    textarea, 
+    select {
+        font-size: 16px; /* Evita zoom en iOS */
+        padding: 12px;
+        min-height: 44px; /* Toque friendly */
+    }
+    
+    button {
+        min-height: 44px;
+        padding: 12px 16px;
+        font-size: 15px;
+    }
+    
+    /* Chat optimizado para móvil */
+    .chat-box {
+        max-height: 250px;
+        font-size: 14px;
+    }
+    
+    .msg {
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+    }
+    
+    .meta {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+    
+    /* Documentos móvil */
+    .docs-list {
+        max-height: 200px;
+        padding: 4px 8px;
+    }
+    
+    .docs-list li {
+        padding: 8px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+    
+    .doc-title {
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+    
+    .doc-desc {
+        font-size: 12px;
+    }
+    
+    .doc-actions {
+        gap: 6px;
+        margin-top: 8px;
+    }
+    
+    .download-btn {
+        font-size: 12px;
+        padding: 6px 10px;
+        min-height: 36px;
+    }
+    
+    /* Textarea más compacta */
+    #query {
+        min-height: 80px;
+        font-size: 15px;
+    }
+    
+    /* Toasts móvil */
+    .toast {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        font-size: 14px;
+        padding: 10px 12px;
+        border-radius: 6px;
+    }
+    
+    /* Footer más compacto */
+    footer {
+        font-size: 12px;
+        padding: 16px;
+        margin-top: 16px;
+    }
+}
+
+/* Móvil pequeño (360px y menos) */
+
+@media (max-width: 360px) {
+    .header-inner {
+        padding: 6px 8px;
+    }
+    
+    .brand {
+        font-size: 13px;
+    }
+    
+    .user-name {
+        display: none; /* Solo mostrar email en pantallas muy pequeñas */
+    }
+    
+    .user-email {
+        font-size: 12px;
+    }
+    
+    .wrap {
+        padding: 6px;
+    }
+    
+    .card-body {
+        padding: 8px;
+    }
+    
+    .chat-box {
+        max-height: 200px;
+    }
+    
+    .docs-list {
+        max-height: 150px;
+    }
+}
+
+/* Landscape móvil */
+
+@media (max-width: 768px) and (orientation: landscape) {
+    .chat-box {
+        max-height: 180px;
+    }
+    
+    .docs-list {
+        max-height: 160px;
+    }
+    
+    .header-inner {
+        padding: 8px 12px;
+    }
+}
+
+/* Para Pantalla Touch */
+
+@media (hover: none) and (pointer: coarse) {
+
+    /* Mejorar elementos táctiles */
+    button, .download-btn, .dashboard-btn, .theme-toggle {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Hover states para touch */
+    button:active, .download-btn:active {
+        transform: scale(0.98);
+        transition: transform 0.1s ease;
+    }
+    
+    /* Enlaces más grandes para touch */
+    a {
+        padding: 2px 4px;
+        margin: -2px -4px;
+    }
+}
+
+/* --- Progress Bar --- */
+
+.progress-container {
+    width: 100%;
+    background-color: var(--card);
+    border-radius: 8px;
+    margin-top: 1rem;
+    overflow: hidden;
+    position: relative;
+    height: 28px;
+    border: 1px solid var(--border);
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: 8px 0 0 8px;
+    transition: width 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-contrast);
+    font-weight: 500;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Estilos para los checkboxes de selección de documentos */
+.doc-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.doc-checkbox-container {
+    padding-top: 8px;
+    align-self: flex-start;
+}
+
+.document-checkbox {
+    /* Tamaño y reset para estilo personalizado */
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid color-mix(in oklab, var(--primary) 55%, var(--border));
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--card) 92%, transparent);
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--card) 95%, transparent);
+    cursor: pointer;
+    position: relative;
+    transition: box-shadow .2s ease, border-color .2s ease, background .2s ease, transform .1s ease;
+    color: var(--accent); /* define currentColor para SVG del check */
+}
+
+.document-checkbox:hover {
+    box-shadow:
+        0 0 6px color-mix(in oklab, var(--primary) 35%, transparent),
+        0 0 12px color-mix(in oklab, var(--accent) 20%, transparent),
+        inset 0 0 0 2px color-mix(in oklab, var(--card) 96%, transparent);
+}
+
+.document-checkbox:active {
+    transform: scale(0.96);
+}
+
+.document-checkbox:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Estado marcado con glow neon y check SVG */
+.document-checkbox:checked {
+    border-color: color-mix(in oklab, var(--accent) 70%, var(--primary));
+    background:
+        radial-gradient(14px 8px at 50% 50%, color-mix(in oklab, var(--accent) 25%, transparent) 0%, transparent 70%),
+        linear-gradient(135deg, color-mix(in oklab, var(--primary) 65%, transparent), color-mix(in oklab, var(--accent) 55%, transparent));
+    box-shadow:
+        0 0 8px color-mix(in oklab, var(--primary) 40%, transparent),
+        0 0 18px color-mix(in oklab, var(--accent) 25%, transparent),
+        inset 0 0 0 2px color-mix(in oklab, var(--card) 96%, transparent);
+}
+
+/* Checkmark dibujado con SVG inline usando currentColor */
+.document-checkbox:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Soporte para usuarios que prefieren el color de acento del sistema (fallback mínimo) */
+@supports (accent-color: auto) {
+    .document-checkbox.native-accent {
+        appearance: auto;
+        accent-color: var(--primary);
+        border: none;
+        box-shadow: none;
+        background: none;
+    }
+}
+
+.doc-info {
+    flex-grow: 1;
+}
+
+
+/* === Variantes Cyberpunk para botones de descarga === */
+.download-btn.primary {
+    color: var(--primary);
+    border-color: color-mix(in oklab, var(--primary) 80%, var(--border));
+    background: color-mix(in oklab, var(--card) 96%, transparent);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+.download-btn.primary:hover {
+    background: color-mix(in oklab, var(--primary) 12%, var(--card));
+    box-shadow:
+        0 0 8px color-mix(in oklab, var(--primary) 45%, transparent),
+        0 0 16px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+.download-btn.accent {
+    color: var(--accent);
+    border-color: color-mix(in oklab, var(--accent) 80%, var(--border));
+    background: color-mix(in oklab, var(--card) 96%, transparent);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+.download-btn.accent:hover {
+    background: color-mix(in oklab, var(--accent) 12%, var(--card));
+    box-shadow:
+        0 0 8px color-mix(in oklab, var(--accent) 45%, transparent),
+        0 0 16px color-mix(in oklab, var(--primary) 20%, transparent);
+}
+
+/* En modo oscuro, reforzamos el contraste del texto */
+html[data-theme="dark"] .download-btn.primary,
+html[data-theme="dark"] .download-btn.accent {
+    background: color-mix(in oklab, var(--card) 85%, transparent);
+}
+
+/* Estados de foco accesibles */
+.download-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+
+/* === Visibilidad en tema claro: checkbox y botón Descargar MD === */
+html[data-theme="light"] .document-checkbox:checked {
+    /* Forzar tick oscuro para contraste sobre fondo claro */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html[data-theme="light"] .download-btn.accent {
+    /* Texto negro para 'Descargar MD' en tema claro */
+    color: var(--text);
+}

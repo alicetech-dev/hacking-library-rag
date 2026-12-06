@@ -1,4 +1,8 @@
+<img src=".github/brand/header.svg" width="100%" alt="Hacking Library RAG · a Blackrose Corporation product" />
+
 # Hacking Library RAG
+
+<img src="static/images/logo.png" width="120" align="right" alt="Hacking Library RAG logo" />
 
 A self-hosted **RAG library for cybersecurity documents**: upload PDFs (books, cheatsheets, CTF write-ups), search them semantically, and chat with an LLM that answers from your own library, with sources.
 
@@ -28,4 +32,11 @@ uvicorn main:app --reload
 ![Embedding benchmark](benchmark_speed.png)
 
 ---
-Made by [alicetech-dev](https://github.com/alicetech-dev).
+<div align="center">
+
+<img src=".github/brand/logo.svg" width="380" alt="Blackrose Corporation" />
+
+**A Blackrose Corporation product** · founded and led by **Blackrose**, founder &amp; CEO · [github.com/alicetech-dev](https://github.com/alicetech-dev)<br>
+<sub>Un producto de Blackrose Corporation · fundada y dirigida por Blackrose, fundadora y CEO</sub>
+
+</div>
